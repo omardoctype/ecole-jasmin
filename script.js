@@ -2,6 +2,7 @@ const siteHeader = document.getElementById("siteHeader");
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
 const faqItems = document.querySelectorAll(".faq-item");
+const revealItems = document.querySelectorAll("[data-reveal]");
 const form = document.querySelector(".contact-form");
 const formFeedback = document.getElementById("formFeedback");
 
@@ -36,6 +37,26 @@ window.addEventListener("resize", () => {
   }
 });
 
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px",
+    }
+  );
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
 faqItems.forEach((item) => {
   const button = item.querySelector(".faq-question");
   const answer = item.querySelector(".faq-answer");
@@ -60,7 +81,7 @@ faqItems.forEach((item) => {
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
   formFeedback.textContent =
-    "Merci. Votre demande a bien été préparée. Notre équipe vous contactera prochainement.";
+    "Merci. Votre demande a bien ete preparee. Notre equipe vous contactera prochainement.";
   form.reset();
 });
 

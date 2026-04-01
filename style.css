@@ -10,7 +10,8 @@
   --color-shadow: 0 20px 50px rgba(58, 40, 20, 0.12);
   --color-shadow-strong: 0 24px 80px rgba(48, 34, 18, 0.18);
   --max-width: 1180px;
-  --transition: 0.35s ease;
+  --transition: 0.28s ease;
+  --transition-slow: 0.5s ease;
 }
 
 *,
@@ -21,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -32,6 +34,8 @@ body {
     linear-gradient(180deg, #fbfaf7 0%, var(--color-off-white) 38%, #f3ece3 100%);
   line-height: 1.65;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.menu-open,
@@ -149,6 +153,11 @@ p {
   background: rgba(255, 255, 255, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: 0 12px 28px rgba(58, 40, 20, 0.08);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background var(--transition);
 }
 
 .button {
@@ -280,7 +289,7 @@ p {
   top: 0;
   z-index: 30;
   padding: 0.9rem 0;
-  transition: padding var(--transition);
+  transition: padding var(--transition), transform var(--transition);
 }
 
 .site-header.scrolled {
@@ -411,13 +420,17 @@ p {
   padding: 0.7rem 0.8rem;
   border-radius: 999px;
   font-weight: 600;
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
   background: rgba(183, 154, 107, 0.14);
   color: var(--color-dark-brown);
+  transform: translateX(2px);
 }
 
 .nav-cta {
@@ -470,6 +483,7 @@ p {
 .hero-copy {
   max-width: 42rem;
   color: #fff;
+  animation: fadeUp 0.7s ease both;
 }
 
 .hero-copy .section-kicker,
@@ -528,6 +542,7 @@ p {
   border-radius: 2rem;
   max-width: 26rem;
   background: rgba(255, 255, 255, 0.9);
+  animation: fadeUp 0.85s ease both;
 }
 
 .hero-panel h2 {
@@ -708,8 +723,8 @@ p {
 
 .formation-card:hover,
 .formation-card:focus-within {
-  transform: translateY(-8px);
-  box-shadow: var(--color-shadow-strong);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(48, 34, 18, 0.12);
 }
 
 .formation-icon {
@@ -752,8 +767,8 @@ p {
 
 .chef-card:hover,
 .event-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--color-shadow-strong);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(48, 34, 18, 0.12);
 }
 
 .chef-image,
@@ -857,7 +872,7 @@ p {
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease;
+  transition: max-height var(--transition-slow);
 }
 
 .faq-answer p {
@@ -1044,14 +1059,27 @@ p {
 }
 
 [data-reveal] {
-  opacity: 1;
-  transform: none;
-  transition: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
 }
 
 [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive adjustments */
@@ -1071,6 +1099,7 @@ p {
   [data-reveal] {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .float-card,
@@ -1223,6 +1252,11 @@ p {
     min-height: auto;
     padding-top: 4.5rem;
     padding-bottom: 2.5rem;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    transform: none;
   }
 
   .hero-inner {
